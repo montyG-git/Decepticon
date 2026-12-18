@@ -1049,6 +1049,13 @@ litellm_settings:
   retry_after: 30
 router_settings:
   fallbacks:
+    # $0-cost OpenRouter free-tier fallback chain. These two model IDs are
+    # only wired into the proxy at startup when they're also listed in
+    # DECEPTICON_LITELLM_MODELS (see .env.example). Free OpenRouter models
+    # share a small per-model daily/per-minute pool, so a single free model
+    # 429s often; this chain tries a second free model before giving up.
+    - openrouter/nvidia/nemotron-3.5-lightning:free:
+        - openrouter/z-ai/glm-5.3:free
     - anthropic/claude-opus-4-8:
         - anthropic/claude-opus-4-7
     - anthropic/claude-opus-4-7:
